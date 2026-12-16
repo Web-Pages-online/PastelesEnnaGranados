@@ -27,7 +27,7 @@ const CARRITO = (() => {
     $('productos').innerHTML = productos
       .map(
         (p) => `<li data-id="${esc(p.id)}">
-          <div class="fila"><b>${esc(p.nombre)}</b><span>${p.precio == null ? 'Por confirmar' : '$' + p.precio * p.cantidad}</span></div>
+          <div class="fila"><b>${esc(p.nombre)}</b><span>${p.precio == null ? 'Por cotizar' : '$' + p.precio * p.cantidad}</span></div>
           <p>${p.detalles.map(esc).join('<br>')}</p>
           <div class="fila">
             <div class="cantidad" role="group" aria-label="Cantidad de ${esc(p.nombre)}">
@@ -46,9 +46,9 @@ const CARRITO = (() => {
     const { suma, pendientes } = resumen();
     $('total').textContent = suma
       ? `${pendientes.length ? 'Subtotal' : 'Total'}: $${suma}`
-      : 'Precio por confirmar';
+      : 'Total por cotizar';
     $('notaTotal').textContent = pendientes.length
-      ? `Te confirmamos por WhatsApp el precio de: ${pendientes.join(', ')}.`
+      ? `Te cotizamos por WhatsApp: ${pendientes.join(', ')}.`
       : '';
   };
 
@@ -97,7 +97,7 @@ const CARRITO = (() => {
     });
     lineas.push('');
     if (suma) lineas.push(`${pendientes.length ? 'Subtotal' : 'Total'}: $${suma}`);
-    if (pendientes.length) lineas.push(`Precio por confirmar: ${pendientes.join(', ')}`);
+    if (pendientes.length) lineas.push(`Por cotizar: ${pendientes.join(', ')}`);
     lineas.push(
       '',
       `*Nombre:* ${$('nombre').value.trim()}`,

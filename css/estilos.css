@@ -560,7 +560,7 @@ legend {
   grid-column: 1/-1;
   display: grid;
   grid-template-columns: clamp(180px, 26vw, 260px) 1fr;
-  grid-template-rows: auto auto auto 1fr;
+  grid-template-rows: auto auto auto auto 1fr;
   gap: 8px clamp(20px, 3vw, 34px);
   padding: clamp(18px, 3vw, 34px);
   border-radius: 28px;
@@ -583,7 +583,7 @@ legend {
 .ancha img,
 .ancha svg {
   grid-column: 1;
-  grid-row: 1 / span 4;
+  grid-row: 1 / span 5;
   align-self: center;
 }
 .ancha fieldset {
@@ -835,6 +835,17 @@ form fieldset {
 }
 .postre {
   scroll-margin-top: 16px;
+}
+.diseno {
+  width: 100%;
+  max-width: 520px;
+  margin: 0;
+}
+.diseno input {
+  margin-top: 8px;
+}
+.galletas .diseno {
+  margin-top: 18px;
 }
 /* Cantidad y botón juntos, como en el pastel de galleta */
 .ancha .agregar {
@@ -1491,6 +1502,7 @@ footer nav a {
     grid-row: 1;
   }
   .ancha .agregar,
+  .ancha .diseno,
   .ancha .referencia {
     grid-column: 1/-1;
   }

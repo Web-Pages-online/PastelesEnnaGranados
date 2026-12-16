@@ -62,7 +62,7 @@ const MOJADITOS = {
   toppings: [['Oreo',5],["M&M's",5],['Coco',5],['Mazapán',5],['Mamut',5],['Nutella',10],['Dulce de leche',10],['Cajeta',10]]
 };
 
-// Pastel de galleta. Cuando esté confirmado el precio, cambia null por el número, por ejemplo  precio: 50
+// Pastel de galleta. Se cotiza según diseño y sabor; si algún día tiene precio fijo, cambia null por el número.
 // Si un sabor no tiene foto, se muestra un dibujo.
 const GALLETA = {
   precio: null,
@@ -78,8 +78,9 @@ const GALLETA = {
 // Otros postres. Para poner precio por pieza, agrega solo el número, por ejemplo  precio:25
 // Para usar una foto en lugar del dibujo, agrega por ejemplo  foto:'cups/remolinos.jpg'
 // Con variosSabores:true el cliente puede marcar más de un sabor.
+// Con cotizar:true el precio depende del diseño y el sabor: se pide el diseño y se cotiza por WhatsApp.
 const POSTRES = [
-  {nombre:'Cupcakes',           dibujo:'cupcake', foto:'cups/remolinos.jpg', variosSabores:true, sabores:['Oreo','Coco','Chocolate','Nutella','Queso de bola','Mazapán','Cajeta','Dulce de leche']},
+  {nombre:'Cupcakes',           dibujo:'cupcake', foto:'cups/remolinos.jpg', cotizar:true, variosSabores:true, sabores:['Oreo','Coco','Chocolate','Nutella','Queso de bola','Mazapán','Cajeta','Dulce de leche']},
   {nombre:'Napolitano',         dibujo:'napolitano'},
   {nombre:'Pay de queso',       dibujo:'pay'},
   {nombre:'Pastel red velvet',  dibujo:'redvelvet'},

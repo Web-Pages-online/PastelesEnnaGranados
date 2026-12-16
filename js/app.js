@@ -256,11 +256,13 @@
         </fieldset>`
       : '';
 
+  const SEGUN = 'Precio según diseño y sabor';
   $('otros').innerHTML = POSTRES.map(
     (p, i) => `<article class="postre${p.sabores ? ' ancha' : ''}" data-i="${i}">
       ${p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy">` : DIBUJOS[p.dibujo] || ''}
-      <div><h3>${esc(p.nombre)}</h3><small>${p.precio ? `$${p.precio} c/u` : 'Precio por confirmar'}</small></div>
+      <div><h3>${esc(p.nombre)}</h3><small>${p.precio ? `$${p.precio} c/u` : p.cotizar ? SEGUN : 'Precio por confirmar'}</small></div>
       ${sabores(p, i)}
+      ${p.cotizar ? '<label class="diseno">¿Cómo los quieres? (opcional)<input maxlength="200" placeholder="Tema, colores o figuras"></label>' : ''}
       <p class="referencia" hidden><span>Parecidos a: <b></b></span><button type="button" data-sin-referencia>Quitar</button></p>
       <div class="agregar">
         <div class="cantidad" role="group" aria-label="Cantidad de ${esc(p.nombre)}">
@@ -268,14 +270,14 @@
           <output>1</output>
           <button type="button" data-suma="1" aria-label="Agregar uno">+</button>
         </div>
-        <button type="button" class="boton" data-agregar aria-label="Agregar ${esc(p.nombre)} al carrito">${p.sabores ? 'Agregar al carrito' : 'Agregar'}</button>
+        <button type="button" class="boton" data-agregar aria-label="Agregar ${esc(p.nombre)} al carrito">${p.cotizar ? 'Agregar para cotizar' : p.sabores ? 'Agregar al carrito' : 'Agregar'}</button>
       </div>
     </article>`,
   ).join('');
   $('toppings').innerHTML = MOJADITOS.toppings.map(([n, c], i) => ficha(`${n} +$${c}`, i)).join('');
   $('mojaPrecio').textContent = '$' + MOJADITOS.precio;
 
-  $('galletaPrecio').textContent = GALLETA.precio ? '$' + GALLETA.precio : 'Precio por confirmar';
+  $('galletaPrecio').textContent = GALLETA.precio ? '$' + GALLETA.precio : SEGUN;
   $('galletaPrecio').classList.toggle('pendiente', !GALLETA.precio);
   $('fotosGalleta').innerHTML = GALLETA.sabores
     .map(
@@ -299,10 +301,16 @@
     tarjeta.querySelector('.referencia').hidden = !nombre;
     tarjeta.querySelector('.referencia b').textContent = nombre;
   };
+  const disenoDe = (caja) => {
+    const texto = caja.querySelector('.diseno input')?.value.trim();
+    return texto && `Diseño: ${texto}`;
+  };
   const reiniciar = (caja) => {
     if (caja.matches('article')) referir(caja, '');
     apagar(caja);
     caja.querySelector('output').value = 1;
+    const diseno = caja.querySelector('.diseno input');
+    if (diseno) diseno.value = '';
   };
 
   $('postres').addEventListener('click', (e) => {
@@ -339,11 +347,11 @@
       CARRITO.agregar({
         nombre: 'Pastel de galleta',
         cantidad: Number($('galletaCantidad').value),
-        detalles: [`Sabor: ${sabor.value}`],
+        detalles: [`Sabor: ${sabor.value}`, disenoDe($('galletas'))].filter(Boolean),
         precio: GALLETA.precio,
       });
       sabor.checked = false;
-      $('galletaCantidad').value = 1;
+      reiniciar($('galletas'));
     }
     if ('agregar' in b.dataset) {
       const s = elegidas(tarjeta);
@@ -354,6 +362,7 @@
         cantidad: Number(tarjeta.querySelector('output').value),
         detalles: [
           s.length && `${s.length > 1 ? 'Sabores' : 'Sabor'}: ${s.join(', ')}`,
+          disenoDe(tarjeta),
           tarjeta.dataset.referencia && `Parecidos a: ${tarjeta.dataset.referencia} (galería)`,
         ].filter(Boolean),
         precio: p.precio ?? null,
