@@ -1,5 +1,5 @@
 // Carrito: guarda los productos, los muestra y arma el mensaje de WhatsApp.
-// Cada producto: { id, nombre, cantidad, detalles: [texto], precio: número o null, pastel: datos del formulario }
+// Cada producto: { id, nombre, cantidad, detalles: [texto], precio: número o null, minimo: piezas (opcional), pastel: datos del formulario }
 const CARRITO = (() => {
   const CLAVE = 'carrito-enna';
   // Si cambian los precios o productos en datos.js, se descarta el carrito guardado
@@ -115,7 +115,7 @@ const CARRITO = (() => {
     const id = b.closest('li').dataset.id;
     const p = productos.find((x) => x.id === id);
     if (b.dataset.cambio) {
-      p.cantidad = Math.min(99, Math.max(1, p.cantidad + Number(b.dataset.cambio)));
+      p.cantidad = Math.min(99, Math.max(p.minimo ?? 1, p.cantidad + Number(b.dataset.cambio)));
       guardar();
       // La lista se vuelve a dibujar: regresa el foco al mismo botón
       document.querySelector(`#productos li[data-id="${id}"] [data-cambio="${b.dataset.cambio}"]`).focus();

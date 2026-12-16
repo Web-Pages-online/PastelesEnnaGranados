@@ -79,10 +79,12 @@ const GALLETA = {
 // Para usar una foto en lugar del dibujo, agrega por ejemplo  foto:'cups/remolinos.jpg'
 // Con variosSabores:true el cliente puede marcar más de un sabor.
 // Con cotizar:true el precio depende del diseño y el sabor: se pide el diseño y se cotiza por WhatsApp.
+// Con porTamano:true se muestra que el precio depende del tamaño.
+// Con minimo:6 no se pueden pedir menos de 6 piezas.
 const POSTRES = [
-  {nombre:'Cupcakes',           dibujo:'cupcake', foto:'cups/remolinos.jpg', cotizar:true, variosSabores:true, sabores:['Oreo','Coco','Chocolate','Nutella','Queso de bola','Mazapán','Cajeta','Dulce de leche']},
-  {nombre:'Napolitano',         dibujo:'napolitano'},
-  {nombre:'Pay de queso',       dibujo:'pay'},
-  {nombre:'Pastel red velvet',  dibujo:'redvelvet'},
-  {nombre:'Mostachón',          dibujo:'mostachon'}
+  {nombre:'Cupcakes',           dibujo:'cupcake', foto:'cups/remolinos.jpg', cotizar:true, minimo:6, variosSabores:true, sabores:['Oreo','Coco','Chocolate','Nutella','Queso de bola','Mazapán','Cajeta','Dulce de leche']},
+  {nombre:'Napolitano',         dibujo:'napolitano', precio:300},
+  {nombre:'Pay de queso',       dibujo:'pay', precio:300},
+  {nombre:'Pastel red velvet',  dibujo:'redvelvet', porTamano:true},
+  {nombre:'Mostachón',          dibujo:'mostachon', porTamano:true}
 ];

@@ -257,17 +257,22 @@
       : '';
 
   const SEGUN = 'Precio según diseño y sabor';
+  const precioDe = (p) => {
+    if (p.precio) return `$${p.precio} c/u`;
+    if (p.cotizar) return SEGUN;
+    return p.porTamano ? 'Precio según el tamaño' : 'Precio por confirmar';
+  };
   $('otros').innerHTML = POSTRES.map(
     (p, i) => `<article class="postre${p.sabores ? ' ancha' : ''}" data-i="${i}">
       ${p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy">` : DIBUJOS[p.dibujo] || ''}
-      <div><h3>${esc(p.nombre)}</h3><small>${p.precio ? `$${p.precio} c/u` : p.cotizar ? SEGUN : 'Precio por confirmar'}</small></div>
+      <div><h3>${esc(p.nombre)}</h3><small>${precioDe(p)}${p.minimo ? `<br>Mínimo ${p.minimo} piezas` : ''}</small></div>
       ${sabores(p, i)}
       ${p.cotizar ? '<label class="diseno">¿Cómo los quieres? (opcional)<input maxlength="200" placeholder="Tema, colores o figuras"></label>' : ''}
       <p class="referencia" hidden><span>Parecidos a: <b></b></span><button type="button" data-sin-referencia>Quitar</button></p>
       <div class="agregar">
         <div class="cantidad" role="group" aria-label="Cantidad de ${esc(p.nombre)}">
           <button type="button" data-suma="-1" aria-label="Quitar uno">−</button>
-          <output>1</output>
+          <output data-minimo="${p.minimo ?? 1}">${p.minimo ?? 1}</output>
           <button type="button" data-suma="1" aria-label="Agregar uno">+</button>
         </div>
         <button type="button" class="boton" data-agregar aria-label="Agregar ${esc(p.nombre)} al carrito">${p.cotizar ? 'Agregar para cotizar' : p.sabores ? 'Agregar al carrito' : 'Agregar'}</button>
@@ -308,7 +313,8 @@
   const reiniciar = (caja) => {
     if (caja.matches('article')) referir(caja, '');
     apagar(caja);
-    caja.querySelector('output').value = 1;
+    const cantidad = caja.querySelector('output');
+    cantidad.value = cantidad.dataset.minimo ?? 1;
     const diseno = caja.querySelector('.diseno input');
     if (diseno) diseno.value = '';
   };
@@ -327,7 +333,7 @@
     if ('sinReferencia' in b.dataset) referir(tarjeta, '');
     if (b.dataset.suma) {
       const o = b.parentElement.querySelector('output');
-      o.value = Math.min(99, Math.max(1, Number(o.value) + Number(b.dataset.suma)));
+      o.value = Math.min(99, Math.max(Number(o.dataset.minimo ?? 1), Number(o.value) + Number(b.dataset.suma)));
     }
     if (b.id === 'mojaAgregar') {
       const lista = tops()
@@ -366,6 +372,7 @@
           tarjeta.dataset.referencia && `Parecidos a: ${tarjeta.dataset.referencia} (galería)`,
         ].filter(Boolean),
         precio: p.precio ?? null,
+        minimo: p.minimo,
       });
       reiniciar(tarjeta);
     }
