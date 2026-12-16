@@ -3,7 +3,7 @@
 const CARRITO = (() => {
   const CLAVE = 'carrito-enna';
   // Si cambian los precios o productos en datos.js, se descarta el carrito guardado
-  const VERSION = JSON.stringify([MOJADITOS, POSTRES, RELLENOS.map((r) => r.nombre)]);
+  const VERSION = JSON.stringify([MOJADITOS, GALLETA.precio, POSTRES, RELLENOS.map((r) => r.nombre)]);
   let productos = [];
   let alEditar = () => {};
 

@@ -274,6 +274,20 @@
   $('toppings').innerHTML = MOJADITOS.toppings.map(([n, c], i) => ficha(`${n} +$${c}`, i)).join('');
   $('mojaPrecio').textContent = '$' + MOJADITOS.precio;
 
+  $('galletaPrecio').textContent = GALLETA.precio ? '$' + GALLETA.precio : 'Precio por confirmar';
+  $('galletaPrecio').classList.toggle('pendiente', !GALLETA.precio);
+  $('fotosGalleta').innerHTML = GALLETA.sabores
+    .map(
+      (s) => `<label><input type="radio" name="galleta" value="${esc(s.nombre)}">
+        <span>${s.foto ? `<img src="${esc(s.foto)}" alt="" width="640" height="480" loading="lazy">` : DIBUJOS.galleta}<b>${esc(s.nombre)}</b></span></label>`,
+    )
+    .join('');
+  $('fotosGalleta').addEventListener('change', () => marcar('saborGalleta', ''));
+  const pintarGalleta = () =>
+    ($('galletaTotal').textContent = GALLETA.precio
+      ? 'Total: $' + GALLETA.precio * Number($('galletaCantidad').value)
+      : '');
+
   const tops = () => elegidas($('toppings')).map((i) => MOJADITOS.toppings[i]);
   const precioMoja = () => MOJADITOS.precio + tops().reduce((s, t) => s + t[1], 0);
   const pintarMoja = () =>
@@ -318,6 +332,18 @@
       });
       reiniciar($('mojaditos'));
     }
+    if (b.id === 'galletaAgregar') {
+      const sabor = $('fotosGalleta').querySelector(':checked');
+      if (!validar({ saborGalleta: sabor ? '' : 'Elige un sabor.' })) return;
+      CARRITO.agregar({
+        nombre: 'Pastel de galleta',
+        cantidad: Number($('galletaCantidad').value),
+        detalles: [`Sabor: ${sabor.value}`],
+        precio: GALLETA.precio,
+      });
+      sabor.checked = false;
+      $('galletaCantidad').value = 1;
+    }
     if ('agregar' in b.dataset) {
       const s = elegidas(tarjeta);
       if (p.sabores && !validar({ ['sabores' + tarjeta.dataset.i]: s.length ? '' : 'Elige un sabor.' }))
@@ -334,8 +360,10 @@
       reiniciar(tarjeta);
     }
     pintarMoja();
+    pintarGalleta();
   });
   pintarMoja();
+  pintarGalleta();
 
   /* ---------- Galería ---------- */
   const ALBUMES = [
