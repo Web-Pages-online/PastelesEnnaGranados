@@ -10,8 +10,8 @@ const NEGOCIO = {
   telefono: '999 173 9703',
   facebook: 'https://www.facebook.com/pastelesennagranados',
   instagram: 'https://www.instagram.com/pastelesennagranados',
-  diasAnticipacion: 5,
-  minimoPersonas: 10
+  diasAnticipacion: 5,               // días mínimos para cualquier pedido
+  minimoPersonas: 10                 // mínimo en pasteles personalizados
 };
 
 // Rellenos: pan, relleno y cubierta son los colores del dibujo; adorno es la figura de arriba
@@ -27,6 +27,9 @@ const RELLENOS = [
   {nombre:'Queso de bola',       pan:'#f6d58c', relleno:'#f7b23b', cubierta:'#fde9bd', adorno:'queso'},
   {nombre:'Combinado',           pan:'#f6d58c', relleno:'#f08a94', cubierta:'#6b3420', adorno:'corazon', relleno2:'#fff3dc'}
 ];
+
+// Opciones de "Tipo de diseño" en los pasteles personalizados
+const DISENOS = ['Infantil o personaje', 'XV años', 'Boda', 'Flores', 'Deportes', 'Otro'];
 
 // Para agregar un pastel: guarda la foto en la carpeta "realizados" y copia una línea.
 // La primera foto sale grande. "enfoque" es la parte que se ve en la miniatura (0% arriba, 100% abajo).
@@ -48,9 +51,10 @@ const MOJADITOS = {
   toppings: [['Oreo',5],["M&M's",5],['Coco',5],['Mazapán',5],['Mamut',5],['Nutella',10],['Dulce de leche',10],['Cajeta',10]]
 };
 
-// Otros postres. Para mostrar un precio, agrega por ejemplo  precio:'$25 c/u'
+// Otros postres. Para poner precio por pieza, agrega solo el número, por ejemplo  precio:25
+// Con variosSabores:true el cliente puede marcar más de un sabor.
 const POSTRES = [
-  {nombre:'Cupcakes',           dibujo:'cupcake', sabores:['Oreo','Coco','Chocolate','Nutella','Queso de bola','Mazapán','Cajeta','Dulce de leche']},
+  {nombre:'Cupcakes',           dibujo:'cupcake', variosSabores:true, sabores:['Oreo','Coco','Chocolate','Nutella','Queso de bola','Mazapán','Cajeta','Dulce de leche']},
   {nombre:'Pastel de galleta',  dibujo:'galleta', sabores:['3 leches','Chocolate','Helado de chocolate']},
   {nombre:'Napolitano',         dibujo:'napolitano'},
   {nombre:'Pay de queso',       dibujo:'pay'},

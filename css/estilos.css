@@ -431,18 +431,6 @@ legend {
   gap: 16px 24px;
   margin-top: 22px;
 }
-.cierre .personas {
-  grid-template-columns: 48px 44px 48px;
-  align-items: center;
-}
-.cierre .personas button {
-  height: 48px;
-}
-.cierre output {
-  text-align: center;
-  font-weight: 800;
-  font-size: 20px;
-}
 .cierre strong {
   font-size: 22px;
 }
@@ -488,10 +476,6 @@ legend {
 }
 .ancha fieldset {
   margin: 4px 0 8px;
-}
-.ancha .boton {
-  grid-column: 1/-1;
-  align-self: end;
 }
 
 /* Reglas */
@@ -594,7 +578,8 @@ small {
   grid-template-columns: 52px 1fr 52px;
   gap: 8px;
 }
-.personas button {
+.personas button,
+.cantidad button {
   border: 0;
   border-radius: 14px;
   background: var(--choco);
@@ -629,18 +614,336 @@ form .boton {
   font-size: 18px;
   font-weight: 800;
 }
-.burbuja {
-  padding: 14px 16px;
-  border-radius: 4px 18px 18px;
-  background: #fffdf8;
-  color: var(--tinta);
-  font-size: 16px;
-  white-space: pre-line;
-  overflow-wrap: anywhere;
-}
 .vista p {
   margin-top: 14px;
   font-size: 15px;
+}
+
+/* Formulario de pastel */
+.opciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.opciones label {
+  position: relative;
+  margin: 0;
+  font-weight: 500;
+}
+.opciones span {
+  display: block;
+  height: 100%;
+  padding: 14px 16px;
+  border: 2px solid #a9723f;
+  border-radius: 16px;
+  background: #fffdf8;
+  line-height: 1.35;
+}
+.opciones b {
+  display: block;
+  font-size: 18px;
+}
+.opciones :checked + span {
+  border-color: var(--choco);
+  background: var(--choco);
+  color: #fff;
+}
+.opciones input,
+.ficha input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.opciones :focus-visible + span,
+.ficha:has(:focus-visible) {
+  outline: 3px solid var(--fresa);
+  outline-offset: 3px;
+}
+label.ficha {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  margin: 0;
+}
+.ficha:has(:checked) {
+  background: var(--choco);
+  border-color: var(--choco);
+  color: #fff;
+}
+form fieldset {
+  margin: 0;
+}
+.casilla {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 48px;
+  margin: 6px 0 0;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.casilla input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  accent-color: var(--fresa);
+}
+.referencia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 8px 6px 16px;
+  border-radius: 14px;
+  background: var(--crema);
+}
+.referencia button,
+.texto {
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font:
+    800 16px/1.2 Nunito,
+    system-ui,
+    sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+#cancelarEdicion {
+  display: block;
+  margin: 10px auto 0;
+}
+.vista svg {
+  display: block;
+  width: 210px;
+  max-width: 100%;
+  margin: 10px auto 18px;
+  overflow: visible;
+}
+.vista dl {
+  margin: 0;
+}
+.vista dl div {
+  padding: 8px 0;
+  border-top: 1px solid #81503b;
+}
+.vista dt {
+  font-size: 15px;
+  color: #f0cfa0;
+}
+.vista dd {
+  margin: 0;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.cantidad {
+  display: grid;
+  grid-template-columns: 48px 44px 48px;
+  align-items: center;
+  gap: 4px;
+}
+.cantidad button {
+  height: 48px;
+}
+.cantidad output {
+  text-align: center;
+  font-weight: 800;
+  font-size: 20px;
+}
+.postre small {
+  margin-top: 2px;
+}
+.agregar {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  width: 100%;
+  margin-top: auto;
+}
+.ancha .agregar {
+  grid-column: 1/-1;
+  align-self: end;
+}
+.postre:not(.ancha) .agregar {
+  grid-template-columns: 1fr;
+}
+.postre:not(.ancha) .cantidad {
+  grid-template-columns: 48px 1fr 48px;
+}
+
+/* Carrito */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.menu .abrir {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 8px 0 14px;
+  border: 0;
+  border-radius: 99px;
+  background: var(--fresa);
+  color: #fff;
+  font:
+    800 16px/1 Nunito,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
+}
+.abrir svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.abrir b {
+  display: grid;
+  place-items: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 6px;
+  border-radius: 99px;
+  background: #fff;
+  color: #9c0f1d;
+}
+#carrito {
+  width: min(520px, 100vw);
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0 0 0 auto;
+  padding: 18px 20px 32px;
+  border-radius: 0;
+  background: var(--crema);
+  color: var(--tinta);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#carrito :focus-visible {
+  outline-color: var(--fresa);
+}
+#carrito .barra h2 {
+  font-size: 34px;
+}
+.atajos {
+  margin-top: 20px;
+}
+#productos {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+}
+#productos li {
+  padding: 16px 0;
+  border-bottom: 2px solid var(--caramelo);
+}
+#productos p {
+  margin: 4px 0 10px;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.fila > b {
+  font-size: 18px;
+  line-height: 1.25;
+}
+.fila > span {
+  flex: none;
+  font-weight: 800;
+}
+.suma {
+  padding: 16px 0 24px;
+}
+.suma strong {
+  font-size: 24px;
+}
+#carrito form {
+  margin: 0 -20px;
+  padding: 24px 20px;
+  background: var(--caramelo);
+}
+#carrito h3 {
+  margin: 0;
+  font-size: 20px;
+}
+#carrito textarea {
+  min-height: 76px;
+}
+#notaFecha {
+  margin-top: -10px;
+}
+.aviso {
+  font-size: 16px;
+}
+#enviado {
+  margin-top: 18px;
+  font-weight: 700;
+}
+#vaciar {
+  display: block;
+  margin: 12px auto 0;
+}
+.mensajito {
+  position: fixed;
+  z-index: 6;
+  inset: auto 12px calc(14px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  max-width: 480px;
+  margin: auto;
+  padding: 10px 10px 10px 20px;
+  border-radius: 18px;
+  background: var(--choco);
+  color: #fff;
+  font-weight: 700;
+  line-height: 1.3;
+  box-shadow: 0 6px 24px #2a120966;
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: 0.2s;
+}
+.mensajito.visible {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+}
+.mensajito button {
+  flex: none;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: #9c0f1d;
+  font:
+    800 16px/1.2 Nunito,
+    system-ui,
+    sans-serif;
+  cursor: pointer;
 }
 
 footer {
@@ -724,7 +1027,7 @@ footer nav a {
     grid-template-columns: 1fr;
   }
   .vista {
-    position: static;
+    display: none;
   }
 }
 @media (max-width: 560px) {
@@ -765,6 +1068,20 @@ footer nav a {
 
 /* Celulares */
 @media (max-width: 560px) {
+  .menu .abrir span {
+    display: none;
+  }
+  .menu .abrir {
+    padding-left: 10px;
+  }
+  .opciones span {
+    padding: 12px;
+    font-size: 15px;
+  }
+  #fecha,
+  #hora {
+    padding-inline: 10px;
+  }
   .banda {
     padding-block: 40px;
   }
@@ -823,9 +1140,8 @@ footer nav a {
     grid-template-columns: 84px 1fr;
     gap: 4px 14px;
   }
-  .ancha h3 {
+  .ancha > div:not(.agregar) {
     align-self: center;
-    font-size: 25px;
   }
   .ancha fieldset {
     grid-column: 1/-1;
@@ -856,10 +1172,26 @@ footer nav a {
     gap: 0;
   }
 }
-@media (max-width: 350px) {
+@media (max-width: 380px) {
   .menu div {
-    gap: 11px;
+    gap: 8px;
     padding: 0 8px;
+  }
+  .menu a {
+    justify-content: center;
+    min-width: 44px;
+  }
+}
+@media (max-width: 350px) {
+  .opciones span {
+    padding: 10px 8px;
+  }
+  .opciones b {
+    font-size: 16px;
+  }
+  .menu div {
+    gap: 4px;
+    padding: 0 6px;
   }
   .menu a {
     font-size: 14px;
@@ -878,7 +1210,8 @@ footer nav a {
   html {
     scroll-behavior: auto;
   }
-  .galeria img {
+  .galeria img,
+  .mensajito {
     transition: none;
   }
 }
