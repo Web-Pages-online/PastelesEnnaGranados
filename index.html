@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pasteles Enna Granados</title>
+<meta name="description" content="Pasteles personalizados por encargo. Elige tu relleno y pide tu cotización por WhatsApp.">
+<meta name="theme-color" content="#3d1d12">
+<link rel="icon" href="img/icono.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&family=Oleo+Script:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--choco:#3d1d12;--choco2:#552c1c;--caramelo:#f6d39b;--crema:#fff7e8;--fresa:#c8202f;--tinta:#3d1d12}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--choco);color:var(--tinta);font:500 17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Oleo Script",Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5.4vw,60px)}
+h2{font-size:clamp(32px,4.4vw,48px)}
+p{margin:0}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--fresa);outline-offset:3px}
+.banda{padding:clamp(48px,7vw,88px) max(5vw,18px)}
+.ancho{max-width:1120px;margin:auto}
+.intro{max-width:56ch;margin-top:10px}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 26px;border:0;border-radius:999px;background:var(--fresa);color:#fff;font:800 18px/1.2 Nunito,system-ui,sans-serif;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #8a111d}
+.boton:hover{background:#b51927}
+.boton:active{transform:translateY(3px);box-shadow:0 2px 0 #8a111d}
+.boton svg{width:24px;height:24px;flex:none}
+
+/* Portada */
+.portada{position:relative;background:linear-gradient(#f3c687,#fbe3b9);padding:0 max(5vw,18px) 56px}
+.chorreado{position:absolute;inset:0 0 auto;width:100%;height:clamp(76px,10vw,120px)}
+.portada .ancho{position:relative;display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(24px,5vw,72px);align-items:center;padding-top:clamp(96px,11vw,136px)}
+.portada img{width:100%;max-width:540px;margin:auto}
+.portada p{font-size:19px;margin:16px 0 26px;max-width:40ch}
+
+/* Rellenos */
+.rellenos{background:var(--choco);color:var(--crema)}
+.rellenos :focus-visible{outline-color:#fff}
+.lista{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;margin-top:32px}
+.lista button{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:18px 10px 16px;border:3px solid transparent;border-radius:22px;background:var(--choco2);color:var(--crema);font:800 17px/1.2 Nunito,system-ui,sans-serif;cursor:pointer}
+.lista button:hover{background:#673724}
+.lista svg{overflow:visible;width:100%;max-width:170px;height:auto}
+.lista span{min-height:2.4em;display:grid;place-items:center}
+.lista [aria-pressed=true]{background:var(--crema);color:var(--tinta);border-color:var(--fresa)}
+.lista [aria-pressed=true]::after{content:"Elegido";position:absolute;top:-13px;padding:3px 12px;border-radius:99px;background:var(--fresa);color:#fff;font-size:14px}
+
+/* Reglas */
+.reglas{background:var(--crema)}
+.reglas ol{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px 36px}
+.reglas li{display:grid;grid-template-columns:56px 1fr;gap:16px;align-items:start}
+.reglas svg{width:56px;height:56px;padding:13px;border-radius:50%;background:var(--caramelo);fill:none;stroke:var(--choco);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.reglas b{display:block;font-weight:800;font-size:18px;line-height:1.3;margin-bottom:3px}
+
+/* Cotización */
+.cotiza{background:var(--caramelo)}
+.dos{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4vw,56px);align-items:start;margin-top:30px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:20px 18px}
+.todo{grid-column:1/-1}
+label{display:block;font-weight:800;margin-bottom:6px}
+input,select,textarea{width:100%;min-height:52px;padding:12px 14px;border:2px solid #a9723f;border-radius:14px;background:#fffdf8;color:var(--tinta);font:500 17px/1.4 Nunito,system-ui,sans-serif}
+textarea{min-height:104px;resize:vertical;display:block}
+small{display:block;margin-top:6px;font-size:15px;line-height:1.4}
+.error{color:#9c0f1d;font-weight:800}
+[aria-invalid=true]{border-color:var(--fresa)}
+.personas{display:grid;grid-template-columns:52px 1fr 52px;gap:8px}
+.personas button{border:0;border-radius:14px;background:var(--choco);color:#fff;font:800 24px/1 Nunito,sans-serif;cursor:pointer}
+.personas input{text-align:center;font-weight:800;appearance:textfield;-moz-appearance:textfield}
+.personas input::-webkit-inner-spin-button{display:none}
+form .boton{width:100%}
+.vista{position:sticky;top:24px;padding:22px;border-radius:24px;background:var(--choco2);color:var(--crema)}
+.vista h3{margin:0 0 14px;font-size:18px;font-weight:800}
+.burbuja{padding:14px 16px;border-radius:4px 18px 18px;background:#fffdf8;color:var(--tinta);font-size:16px;white-space:pre-line;overflow-wrap:anywhere}
+.vista p{margin-top:14px;font-size:15px}
+
+footer{background:var(--choco);color:var(--crema);padding:44px max(5vw,18px) 48px}
+footer .ancho{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 40px}
+footer strong{font:700 30px/1.1 "Oleo Script",Georgia,serif}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 26px}
+footer nav a{display:inline-flex;align-items:center;min-height:44px;font-weight:800;text-underline-offset:4px}
+
+@media(max-width:960px){.lista{grid-template-columns:repeat(3,minmax(0,1fr))}.reglas ol{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){
+ .portada .ancho{grid-template-columns:1fr;gap:20px;text-align:center;padding-top:84px}
+ .portada img{order:-1;max-width:370px}
+ .portada p{margin-inline:auto}
+ .dos{grid-template-columns:1fr}.vista{position:static}
+}
+@media(max-width:560px){.lista{grid-template-columns:1fr 1fr;gap:18px 12px}.reglas ol{grid-template-columns:1fr;gap:22px}}
+@media(max-width:380px){form{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="portada">
+  <svg class="chorreado" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+    <path fill="#3d1d12" d="M0 0H1200V42C1180 42 1178 78 1158 78S1138 46 1116 46 1096 98 1072 98 1050 44 1026 44 1004 66 984 66 964 40 940 40 920 108 894 108 872 46 850 46 830 72 808 72 790 42 766 42 746 92 722 92 702 44 678 44 660 64 640 64 620 40 598 40 578 100 552 100 532 46 508 46 490 74 468 74 448 42 424 42 404 88 380 88 360 44 336 44 318 62 298 62 278 40 254 40 234 106 208 106 188 46 164 46 146 70 124 70 104 42 80 42 62 90 40 90 22 44 0 44Z"/>
+    <path fill="none" stroke="#8a5237" stroke-width="5" stroke-linecap="round" d="M1064 62v18M886 64v26M544 60v22M372 56v16M200 62v26M714 58v18"/>
+  </svg>
+  <div class="ancho">
+    <div>
+      <h1>Pasteles personalizados para tu celebración</h1>
+      <p>Elige tu relleno, cuéntanos tu idea y te cotizamos por WhatsApp. Desde 10 personas.</p>
+      <a class="boton" href="#rellenos">Ver rellenos</a>
+    </div>
+    <img src="img/logo.webp" width="760" height="731" alt="Logo de Pasteles Enna Granados: Enna con gorro de chef, un pastel con fresas y una manga pastelera">
+  </div>
+</header>
+
+<main>
+<section class="banda rellenos" id="rellenos">
+  <div class="ancho">
+    <h2>Elige tu relleno</h2>
+    <p class="intro">Toca el que más se te antoje y lo agregamos a tu cotización.</p>
+    <div class="lista" id="lista"></div>
+  </div>
+</section>
+
+<section class="banda reglas" id="reglas">
+  <div class="ancho">
+    <h2>Antes de hacer tu encargo</h2>
+    <p class="intro">Favor de leer las reglas.</p>
+    <ol>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v5M16 2v5M8 15l3 3 5-5"/></svg><div><b>Encarga con tiempo</b>Se aceptan encargos con mínimo <span style="white-space:nowrap">5-6 días</span> de anticipación.</div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M6 6l12 12"/></svg><div><b>Nada de un día para otro</b>No se aceptan encargos de un día para otro.</div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.500" r="3"/><path d="M5.500 12.500h.01M18.500 12.500h.01"/></svg><div><b>Aparta con anticipo</b>Sin anticipo no se considera apartado el encargo.</div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h11a5 5 0 0 1 0 10H9M4 9l4-4M4 9l4 4M3 3l18 18"/></svg><div><b>Anticipo no reembolsable</b>No se reembolsa por cancelación o cambio de fecha (en caso de que requieras una fecha sin cupo).</div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 8v5l3 2M2 6l4-4M22 6l-4-4"/></svg><div><b>Llega puntual</b>Llega a la hora establecida anticipadamente.</div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H11l-5 5v-5H4zM8 9h8M8 12h5"/></svg><div><b>Avisa cualquier cambio</b>Avisa de manera anticipada cualquier retraso o cambio de hora.</div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="banda cotiza" id="cotiza">
+  <div class="ancho">
+    <h2>Pide tu cotización</h2>
+    <p class="intro">Llena los datos y se abrirá WhatsApp con tu mensaje listo para enviar.</p>
+    <div class="dos">
+      <form id="forma" novalidate>
+        <div class="todo"><label for="nombre">Nombre y apellido</label><input id="nombre" autocomplete="name" required></div>
+        <div><label for="fecha">Fecha</label><input id="fecha" type="date" required></div>
+        <div><label for="hora">Hora</label><input id="hora" type="time" required></div>
+        <div class="todo"><label for="personas">Tamaño (número de personas)</label>
+          <div class="personas"><button type="button" data-paso="-5" aria-label="Quitar 5 personas">−</button><input id="personas" type="number" inputmode="numeric" min="10" value="10" required><button type="button" data-paso="5" aria-label="Agregar 5 personas">+</button></div>
+          <small>Mínimo 10 personas en pasteles personalizados.</small></div>
+        <div class="todo"><label for="relleno">Sabor de relleno</label><select id="relleno" required><option value="">Elige un relleno</option></select></div>
+        <div class="todo" id="cajaMezcla" hidden><label for="mezcla">¿Qué rellenos quieres combinar?</label><input id="mezcla" placeholder="Ejemplo: Oreo y chocolate"></div>
+        <div class="todo"><label for="diseno">Descripción del diseño</label><textarea id="diseno" placeholder="Tema, colores, texto, figuras…" required></textarea>
+          <small>¿Tienes una foto? Escribe «Envío foto» y mándala en el chat cuando se abra WhatsApp.</small></div>
+        <div class="todo"><button class="boton"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.600-5A9 9 0 1 1 8 19.400z"/></svg>Enviar por WhatsApp</button></div>
+      </form>
+      <aside class="vista"><h3>Así llegará tu mensaje</h3><div class="burbuja" id="burbuja"></div><p>Tu encargo queda apartado cuando das tu anticipo.</p></aside>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="ancho">
+  <strong>Pasteles Enna Granados</strong>
+  <nav aria-label="Contacto"><a id="tel"></a><a id="fb" target="_blank" rel="noopener">Facebook</a><a id="ig" target="_blank" rel="noopener">Instagram</a></nav>
+</div></footer>
+
+<script>
+{
+/* ===== DATOS EDITABLES ===== */
+const NEGOCIO = {
+  whatsapp: '529991739703',          // 52 (México) + número a 10 dígitos
+  telefono: '999 173 9703',
+  facebook: 'https://www.facebook.com/pastelesennagranados',
+  instagram: 'https://www.instagram.com/pastelesennagranados',
+  diasAnticipacion: 5,
+  minimoPersonas: 10
+};
+// pan, relleno y cubierta son los colores del dibujo; adorno es la figura de arriba
+const RELLENOS = [
+  {nombre:'3 leches',            pan:'#f7dc9c', relleno:'#fffaf0', cubierta:'#fffaf0', adorno:'crema'},
+  {nombre:'Chocolate',           pan:'#8a4b2c', relleno:'#4a2013', cubierta:'#6b3420', adorno:'barra'},
+  {nombre:'Oreo',                pan:'#5a4038', relleno:'#f5f1ec', cubierta:'#f5f1ec', adorno:'galleta', puntos:'#2b2220'},
+  {nombre:'Coco',                pan:'#f9e6b8', relleno:'#ffffff', cubierta:'#ffffff', adorno:'coco',    puntos:'#e3d3b4'},
+  {nombre:'Choconuez',           pan:'#9a5a35', relleno:'#5b2b1a', cubierta:'#c98a52', adorno:'nuez',    puntos:'#e8b877'},
+  {nombre:'Helado de chocolate', pan:'#7a4028', relleno:'#b98162', cubierta:'#fbeed8', adorno:'helado'},
+  {nombre:'Mazapán',             pan:'#f3cf8a', relleno:'#d9a45c', cubierta:'#ecc88d', adorno:'mazapan', puntos:'#a8713a'},
+  {nombre:'Frutas',              pan:'#f8dc98', relleno:'#fff6e6', cubierta:'#fff6e6', adorno:'frutas',  puntos:'#d8283a'},
+  {nombre:'Queso de bola',       pan:'#f6d58c', relleno:'#f7b23b', cubierta:'#fde9bd', adorno:'queso'},
+  {nombre:'Combinado',           pan:'#f6d58c', relleno:'#f08a94', cubierta:'#6b3420', adorno:'corazon', relleno2:'#fff3dc'}
+];
+/* =========================== */
+
+const fresa = (x,y) => `<path d="M${x-12} ${y-9}q12-8 24 0q0 15-12 22q-12-7-12-22z" fill="#d8283a"/><path d="M${x+3} ${y-13}q9 0 9 4q0 15-12 22q8-12 3-26z" fill="#a91626"/><path d="M${x-10} ${y-10}l5-6 5 3 5-4 5 7-10 4z" fill="#4f8a3a"/>`;
+const ADORNOS = {
+  crema:'<path d="M78 42q-4-14 10-16q-2-12 12-18q4 10 10 14q8 4 3 10q10 8-2 14q-16 6-33-4z" fill="#fff"/><path d="M84 38q14 6 28-5M90 25q9 4 18-3" fill="none" stroke="#e5cfa8" stroke-width="3" stroke-linecap="round"/>',
+  barra:'<g transform="rotate(-12 96 26)"><rect x="76" y="8" width="42" height="34" rx="3" fill="#3a170d"/><path d="M80 12h15v11H80zM99 12h15v11H99zM80 27h15v11H80zM99 27h15v11H99z" fill="#7a3d25"/></g>',
+  galleta:'<circle cx="99" cy="25" r="20" fill="#f5f1ec"/><circle cx="94" cy="25" r="20" fill="#2b2220"/><circle cx="94" cy="25" r="14" fill="none" stroke="#6b5a54" stroke-width="2.500" stroke-dasharray="4 3"/><path d="M87 25h14M94 18v14" stroke="#8a7770" stroke-width="3" stroke-linecap="round"/>',
+  coco:'<path d="M72 22a24 24 0 0 0 48 0z" fill="#6f3d22"/><path d="M98 46a24 24 0 0 0 22-24h-9q0 16-13 24z" fill="#4d2713"/><ellipse cx="96" cy="22" rx="24" ry="9" fill="#fff"/><ellipse cx="96" cy="23" rx="15" ry="5" fill="#e6d8c0"/>',
+  nuez:'<ellipse cx="96" cy="26" rx="22" ry="17" fill="#c58446"/><path d="M96 43a22 17 0 0 0 0-34q10 17 0 34z" fill="#9c6029"/><path d="M96 10v32M84 17q8 4 2 10t2 10M108 17q-8 4-2 10t-2 10" fill="none" stroke="#744216" stroke-width="3" stroke-linecap="round"/>',
+  helado:'<circle cx="96" cy="23" r="21" fill="#8a4b2f"/><path d="M96 44a21 21 0 0 0 12-38q6 24-12 38z" fill="#6b3420"/><path d="M74 33q6 10 12 4q6 9 13 2q7 7 18-6q2 14-21 15q-22 0-22-15z" fill="#8a4b2f"/><circle cx="97" cy="3" r="5" fill="#d8283a"/>',
+  mazapan:'<path d="M72 22v12a24 10 0 0 0 48 0V22z" fill="#b98143"/><ellipse cx="96" cy="22" rx="24" ry="10" fill="#e5b876"/><path d="M96 27c-12-6-7-12 0-7c7-5 12 1 0 7z" fill="#c8202f"/>',
+  frutas:'<circle cx="113" cy="31" r="10" fill="#3e4d96"/><circle cx="111" cy="28" r="3" fill="#8793cf"/><circle cx="76" cy="30" r="13" fill="#7a5527"/><circle cx="76" cy="30" r="11" fill="#8fbf3f"/><circle cx="76" cy="30" r="4" fill="#eef5c9"/>'+fresa(96,24),
+  queso:'<path d="M72 28a24 23 0 0 1 48 0q0 18-24 18t-24-18z" fill="#cf2230"/><path d="M96 6a24 23 0 0 1 24 22q0 18-24 18z" fill="#fbc64d"/><path d="M96 6v40" stroke="#ffe3a0" stroke-width="3"/><circle cx="106" cy="23" r="3.500" fill="#dd9a22"/><circle cx="104" cy="35" r="2.500" fill="#dd9a22"/>',
+  corazon:'<path d="M96 46C64 28 74 4 96 17c22-13 32 11 0 29z" fill="#d8283a"/><path d="M96 46c32-18 22-42 0-29z" fill="#fff3dc"/>'
+};
+// Franja de la cara frontal entre dos alturas (0 arriba, 1 abajo)
+const capa = (a,b,c,x0=12,x1=156) => {
+  const y = (x,t) => 60 - (x-12)/144*8 + 58*t;
+  return `<path d="M${x0} ${y(x0,a)}L${x1} ${y(x1,a)}V${y(x1,b)}L${x0} ${y(x0,b)}z" fill="${c}"/>`;
+};
+const rebanada = r => {
+  const pts = r.puntos ? [24,41,57,74,90,108,125,143].map((x,i)=>`<circle cx="${x}" cy="${60-(x-12)/18+58*(i%2?.47:.57)}" r="3" fill="${r.puntos}"/>`).join('') : '';
+  return `<svg viewBox="0 0 170 132" aria-hidden="true"><ellipse cx="85" cy="117" rx="82" ry="13" fill="#e9c48d"/><ellipse cx="85" cy="114" rx="82" ry="12" fill="#fff3da"/>
+  ${capa(0,1,r.pan)}${capa(.4,.64,r.relleno)}${r.relleno2?capa(.4,.64,r.relleno2,84,156):''}${pts}
+  <path d="M12 60L112 30L156 52z" fill="${r.cubierta}"/>
+  <path d="M12 60L156 52V64q-6 8-12 1t-13 1q-6 12-13 1t-14 1q-7 6-13 0t-14 2q-6 11-13 0t-14 1q-6 7-12 0t-13 1q-5 8-10 0t-7-4z" fill="${r.cubierta}"/><path d="M12 60L156 52" stroke="#000" stroke-opacity=".13" stroke-width="2"/>
+  ${ADORNOS[r.adorno]||''}</svg>`;
+};
+
+const $ = id => document.getElementById(id);
+const campos = ['nombre','fecha','hora','personas','relleno','mezcla','diseno'];
+const iso = d => `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const fechaMinima = () => { const d = new Date(); d.setDate(d.getDate()+NEGOCIO.diasAnticipacion); return iso(d); };
+const fechaLarga = v => new Date(v+'T12:00').toLocaleDateString('es-MX',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+const horaLarga = v => { const [h,m] = v.split(':'); return `${h%12||12}:${m} ${h<12?'a.m.':'p.m.'}`; };
+
+$('lista').innerHTML = RELLENOS.map((r,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${rebanada(r)}<span>${r.nombre}</span></button>`).join('');
+RELLENOS.forEach(r => $('relleno').add(new Option(r.nombre, r.nombre)));
+$('fecha').min = fechaMinima();
+$('personas').min = NEGOCIO.minimoPersonas;
+$('tel').textContent = 'WhatsApp '+NEGOCIO.telefono;
+$('tel').href = 'https://wa.me/'+NEGOCIO.whatsapp;
+$('fb').href = NEGOCIO.facebook;
+$('ig').href = NEGOCIO.instagram;
+
+const mensaje = () => {
+  const v = Object.fromEntries(campos.map(c=>[c,$(c).value.trim()]));
+  const mezcla = v.relleno==='Combinado' && v.mezcla ? ` (${v.mezcla})` : '';
+  return ['¡Hola! Quiero cotizar un pastel:','',
+    `Nombre: ${v.nombre}`, `Fecha: ${v.fecha&&fechaLarga(v.fecha)}`, `Hora: ${v.hora&&horaLarga(v.hora)}`,
+    `Tamaño: ${v.personas?v.personas+' personas':''}`, `Relleno: ${v.relleno}${mezcla}`, `Diseño: ${v.diseno}`].join('\n');
+};
+const pintar = () => {
+  const r = $('relleno').value;
+  document.querySelectorAll('#lista button').forEach(b=>b.setAttribute('aria-pressed', RELLENOS[b.dataset.i].nombre===r));
+  $('cajaMezcla').hidden = r!=='Combinado';
+  $('burbuja').textContent = mensaje();
+};
+const marcar = (c,texto) => {
+  const el = $(c), caja = el.closest('form > div');
+  caja.querySelector('.error')?.remove();
+  el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby');
+  if(!texto) return;
+  const s = document.createElement('small');
+  s.className='error'; s.id='error-'+c; s.textContent=texto; caja.append(s);
+  el.setAttribute('aria-invalid','true'); el.setAttribute('aria-describedby',s.id);
+};
+const revisar = c => {
+  const v = $(c).value.trim();
+  if(c==='mezcla') return $('relleno').value==='Combinado'&&!v ? 'Escribe qué rellenos quieres combinar.' : '';
+  if(!v) return {nombre:'Escribe tu nombre y apellido.',fecha:'Elige la fecha.',hora:'Elige la hora.',personas:'Indica cuántas personas.',relleno:'Elige un relleno.',diseno:'Describe tu diseño o escribe «Envío foto».'}[c];
+  if(c==='fecha'&&v<fechaMinima()) return `Necesitamos mínimo ${NEGOCIO.diasAnticipacion} días de anticipación. Elige a partir del ${fechaLarga(fechaMinima())}.`;
+  if(c==='personas'&&(+v<NEGOCIO.minimoPersonas||!Number.isInteger(+v))) return `El mínimo es de ${NEGOCIO.minimoPersonas} personas, en números enteros.`;
+  return '';
+};
+
+$('lista').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  const n = RELLENOS[b.dataset.i].nombre;
+  $('relleno').value = $('relleno').value===n ? '' : n;
+  marcar('relleno',''); pintar();
+});
+$('forma').addEventListener('input', e => { if(e.target.id) marcar(e.target.id,''); pintar(); });
+$('forma').addEventListener('click', e => {
+  const b = e.target.closest('[data-paso]'); if(!b) return;
+  $('personas').value = Math.max(NEGOCIO.minimoPersonas, (parseInt($('personas').value)||0)+ +b.dataset.paso);
+  marcar('personas',''); pintar();
+});
+$('forma').addEventListener('submit', e => {
+  e.preventDefault();
+  let primero;
+  campos.forEach(c => { const t = revisar(c); marcar(c,t); if(t) primero ??= $(c); });
+  if(primero) return primero.focus();
+  window.open(`https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(mensaje())}`,'_blank');
+});
+pintar();
+}
+</script>
+</body>
+</html>
