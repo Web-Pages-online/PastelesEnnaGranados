@@ -46,14 +46,13 @@ const REALIZADOS = [
 ];
 
 // Fotos de cupcakes: se guardan en la carpeta "cups" y funcionan igual que la lista de arriba
-// Las líneas que empiezan con // no se muestran; para mostrarlas, borra esas dos diagonales y sube la foto.
 const CUPCAKES = [
-  // {foto:'mariposas.jpg',     nombre:'Mariposas',       detalle:'Cupcakes con crema lila, mariposas rosas y perlas', enfoque:'90%'},
-  // {foto:'plim-plim.jpg',     nombre:'Plim Plim',       detalle:'Cupcakes rojos, azules y amarillos con Plim Plim y chispas de colores', enfoque:'75%'},
+  {foto:'mariposas.jpg',     nombre:'Mariposas',       detalle:'Cupcakes con crema lila, mariposas rosas y perlas', enfoque:'90%'},
+  {foto:'plim-plim.jpg',     nombre:'Plim Plim',       detalle:'Cupcakes rojos, azules y amarillos con Plim Plim y chispas de colores', enfoque:'75%'},
   {foto:'remolinos.jpg',     nombre:'Rosa y menta',    detalle:'Cupcakes con remolinos de crema rosa y verde menta', enfoque:'50%'},
-  // {foto:'bluey.jpg',         nombre:'Bluey',           detalle:'Cupcakes con crema azul, chispas y personajes de Bluey, acomodados en forma de número', enfoque:'85%'},
+  {foto:'bluey.jpg',         nombre:'Bluey',           detalle:'Cupcakes con crema azul, chispas y personajes de Bluey, acomodados en forma de número', enfoque:'85%'},
   {foto:'cazamisterios.jpg', nombre:'Cazamisterios',   detalle:'Cupcakes morados y azules con figuras de Cazamisterios', enfoque:'50%'},
-  // {foto:'rauw.jpg',          nombre:'Rauw Alejandro',  detalle:'Cupcakes con crema azul, perlas plateadas y figuras de Rauw Alejandro', enfoque:'50%'}
+  {foto:'rauw.jpg',          nombre:'Rauw Alejandro',  detalle:'Cupcakes con crema azul, perlas plateadas y figuras de Rauw Alejandro', enfoque:'50%'}
 ];
 
 // Mojaditos: precio base y costo extra de cada topping
