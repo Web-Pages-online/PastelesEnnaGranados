@@ -516,17 +516,7 @@ legend {
   margin-bottom: 3px;
 }
 
-/* Cotización */
-.cotiza {
-  background: var(--caramelo);
-}
-.dos {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: clamp(28px, 4vw, 56px);
-  align-items: start;
-  margin-top: 30px;
-}
+/* Formularios */
 form {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -601,24 +591,6 @@ small {
 form .boton {
   width: 100%;
 }
-.vista {
-  position: sticky;
-  top: 80px;
-  padding: 22px;
-  border-radius: 24px;
-  background: var(--choco2);
-  color: var(--crema);
-}
-.vista h3 {
-  margin: 0 0 14px;
-  font-size: 18px;
-  font-weight: 800;
-}
-.vista p {
-  margin-top: 14px;
-  font-size: 15px;
-}
-
 /* Formulario de pastel */
 .opciones {
   display: grid;
@@ -720,33 +692,6 @@ form fieldset {
   text-underline-offset: 4px;
   cursor: pointer;
 }
-#cancelarEdicion {
-  display: block;
-  margin: 10px auto 0;
-}
-.vista svg {
-  display: block;
-  width: 210px;
-  max-width: 100%;
-  margin: 10px auto 18px;
-  overflow: visible;
-}
-.vista dl {
-  margin: 0;
-}
-.vista dl div {
-  padding: 8px 0;
-  border-top: 1px solid #81503b;
-}
-.vista dt {
-  font-size: 15px;
-  color: #f0cfa0;
-}
-.vista dd {
-  margin: 0;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-}
 .cantidad {
   display: grid;
   grid-template-columns: 48px 44px 48px;
@@ -780,6 +725,214 @@ form fieldset {
 }
 .postre:not(.ancha) .cantidad {
   grid-template-columns: 48px 1fr 48px;
+}
+
+/* Armar un pastel, paso a paso */
+.invita {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(24px, 5vw, 64px);
+  align-items: center;
+}
+.invita h2 {
+  font-size: clamp(38px, 5.4vw, 60px);
+}
+.invita .intro {
+  margin: 14px 0 26px;
+  font-size: 19px;
+}
+.muestra {
+  display: grid;
+  grid-template-columns: 1fr 1.5fr 1fr;
+  align-items: end;
+}
+.muestra svg {
+  width: 112%;
+  overflow: visible;
+}
+.muestra svg:nth-child(2) {
+  position: relative;
+  z-index: 1;
+  margin: 0 0 -14px -6%;
+}
+.armador {
+  max-width: 1120px;
+}
+.paso[data-paso='1'] {
+  text-align: center;
+}
+.paso[data-paso='1'] .intro {
+  margin-inline: auto;
+}
+.paso h2:focus {
+  outline: none;
+}
+.pasos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  max-width: 720px;
+  margin: 0 auto 32px;
+  padding: 0;
+  list-style: none;
+}
+.pasos button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 52px;
+  padding: 6px 4px 10px;
+  border: 0;
+  border-bottom: 4px solid #81503b;
+  background: none;
+  color: #dcc3ae;
+  font:
+    700 17px/1.2 Nunito,
+    system-ui,
+    sans-serif;
+}
+.pasos b {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #81503b;
+  color: #fff;
+}
+.pasos [aria-current] {
+  border-color: var(--fresa);
+  color: #fff;
+  font-weight: 800;
+}
+.pasos [aria-current] b {
+  background: var(--fresa);
+}
+.pasos .hecho {
+  border-color: var(--caramelo);
+  color: var(--crema);
+  cursor: pointer;
+}
+.pasos .hecho b {
+  background: var(--caramelo);
+  color: var(--choco);
+}
+#formaPastel {
+  display: block;
+  max-width: 720px;
+  margin: auto;
+  padding: clamp(18px, 3vw, 36px);
+  border-radius: 28px;
+  background: var(--caramelo);
+  color: var(--tinta);
+}
+#formaPastel :focus-visible {
+  outline-color: var(--fresa);
+}
+#formaPastel .paso {
+  display: grid;
+  gap: 24px;
+}
+#formaPastel h2 {
+  font-size: clamp(30px, 4vw, 40px);
+}
+.paso {
+  animation: entra 0.3s ease-out;
+}
+@keyframes entra {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.elegido {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  padding: 10px 10px 10px 16px;
+  border-radius: 18px;
+  background: var(--crema);
+}
+.elegido svg {
+  display: block;
+  width: 76px;
+  overflow: visible;
+}
+.elegido span {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.3;
+}
+.elegido b {
+  display: block;
+  font-size: 19px;
+}
+#armador > .referencia {
+  max-width: 720px;
+  margin: 0 auto 20px;
+  color: var(--tinta);
+}
+.botones {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+}
+#formaPastel .botones .boton {
+  width: auto;
+  flex: 1;
+  max-width: 340px;
+}
+.resumen {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--crema);
+}
+.resumen h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+.resumen dl {
+  margin: 0;
+}
+.resumen dl div {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 12px;
+  padding: 7px 0;
+  border-top: 1px solid #e8cfa6;
+  line-height: 1.4;
+}
+.resumen dd {
+  margin: 0;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+#cancelarPastel {
+  display: block;
+  margin: 18px auto 0;
+}
+.listo {
+  text-align: center;
+}
+.listo svg {
+  width: 210px;
+  margin-bottom: 22px;
+  overflow: visible;
+}
+.listo .intro {
+  margin: 12px auto 24px;
+}
+.listo .botones {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.listo .enlace {
+  margin: 0;
 }
 
 /* Carrito */
@@ -1023,11 +1176,17 @@ footer nav a {
   .enlace {
     margin-left: 12px;
   }
-  .dos {
+  .invita {
     grid-template-columns: 1fr;
+    text-align: center;
   }
-  .vista {
-    display: none;
+  .invita .intro {
+    margin-inline: auto;
+  }
+  .muestra {
+    order: -1;
+    width: min(100%, 360px);
+    margin: auto;
   }
 }
 @media (max-width: 560px) {
@@ -1068,6 +1227,33 @@ footer nav a {
 
 /* Celulares */
 @media (max-width: 560px) {
+  .pasos {
+    gap: 6px;
+    margin-bottom: 24px;
+  }
+  .pasos button {
+    gap: 7px;
+    font-size: 15px;
+  }
+  .pasos b {
+    width: 26px;
+    height: 26px;
+  }
+  #formaPastel {
+    margin-inline: -6px;
+    border-radius: 22px;
+  }
+  .resumen dl div {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .invita .enlace {
+    margin-left: 0;
+    margin-top: 8px;
+  }
+  .invita .boton {
+    width: 100%;
+  }
   .menu .abrir span {
     display: none;
   }
@@ -1088,7 +1274,6 @@ footer nav a {
   .lista,
   .galeria,
   .estrella,
-  .dos,
   .reglas ol {
     margin-top: 22px;
   }
@@ -1183,6 +1368,25 @@ footer nav a {
   }
 }
 @media (max-width: 350px) {
+  .pasos button {
+    gap: 5px;
+    font-size: 14px;
+  }
+  .pasos b {
+    width: 22px;
+    height: 22px;
+    font-size: 14px;
+  }
+  .elegido {
+    gap: 10px;
+    padding: 8px 4px 8px 12px;
+  }
+  .elegido svg {
+    width: 56px;
+  }
+  .elegido b {
+    font-size: 17px;
+  }
   .opciones span {
     padding: 10px 8px;
   }
@@ -1213,5 +1417,8 @@ footer nav a {
   .galeria img,
   .mensajito {
     transition: none;
+  }
+  .paso {
+    animation: none;
   }
 }

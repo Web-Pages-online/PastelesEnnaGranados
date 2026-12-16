@@ -75,7 +75,7 @@ const CARRITO = (() => {
   };
   const cerrar = () => $('carrito').close();
 
-  const agregar = (nuevo) => {
+  const agregar = (nuevo, conAviso = true) => {
     const editado = productos.find((p) => p.id === nuevo.id);
     const repetido =
       !nuevo.pastel &&
@@ -84,7 +84,7 @@ const CARRITO = (() => {
     else if (repetido) repetido.cantidad = Math.min(99, repetido.cantidad + nuevo.cantidad);
     else productos.push({ ...nuevo, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) });
     guardar();
-    avisar(editado ? 'Cambios guardados' : `${nuevo.nombre}: agregado`);
+    if (conAviso) avisar(editado ? 'Cambios guardados' : `${nuevo.nombre}: agregado`);
   };
 
   const mensaje = () => {
@@ -172,6 +172,7 @@ const CARRITO = (() => {
 
   return {
     agregar,
+    abrir,
     contiene: (id) => productos.some((p) => p.id === id),
     editarCon: (f) => (alEditar = f),
   };

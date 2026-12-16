@@ -23,14 +23,14 @@
     <div>
       <h1>Pasteles personalizados para tu celebración</h1>
       <p>Todo es bajo pedido. Arma tu pastel, agrega postres y envíanos tu pedido por WhatsApp.</p>
-      <a class="boton" href="#rellenos">Arma tu pastel</a><a class="enlace" href="#realizados">Ver fotos</a>
+      <a class="boton" href="#pastel" data-armar>Arma tu pastel</a><a class="enlace" href="#realizados">Ver fotos</a>
     </div>
     <img src="img/logo.webp" width="760" height="731" alt="Logo de Pasteles Enna Granados: Enna con gorro de chef, un pastel con fresas y una manga pastelera">
   </div>
 </header>
 
 <nav class="menu" aria-label="Secciones"><div>
-  <a href="#realizados">Fotos</a><a href="#rellenos">Pasteles</a><a href="#postres">Postres</a><a href="#reglas">Reglas</a>
+  <a href="#realizados">Fotos</a><a href="#pastel">Pasteles</a><a href="#postres">Postres</a><a href="#reglas">Reglas</a>
   <button type="button" class="abrir" aria-label="Abrir carrito" aria-describedby="cuenta" data-abrir-carrito><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 12h11l2-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span>Carrito</span><b id="cuenta">0</b></button>
 </div></nav>
 
@@ -43,37 +43,66 @@
   </div>
 </section>
 
-<section class="banda rellenos" id="rellenos">
+<section class="banda rellenos" id="pastel">
   <div class="ancho">
-    <h2>Elige tu relleno</h2>
-    <p class="intro">Toca el que más se te antoje y abajo completa los datos de tu pastel.</p>
-    <div class="lista" id="lista"></div>
-  </div>
-</section>
+    <div class="invita" id="invita">
+      <div>
+        <h2>¿Quieres un pastel?</h2>
+        <p class="intro">Ármalo a tu gusto en 3 pasos: relleno, diseño y detalles.</p>
+        <button type="button" class="boton" data-armar>Sí, armar mi pastel</button><a class="enlace" href="#postres">Solo quiero postres</a>
+      </div>
+      <div class="muestra" id="muestra"></div>
+    </div>
 
-<section class="banda cotiza" id="pastel">
-  <div class="ancho">
-    <h2>Arma tu pastel</h2>
-    <p class="intro">Cuéntanos cómo lo quieres y agrégalo a tu carrito.</p>
-    <div class="dos">
+    <div class="armador" id="armador" hidden>
+      <ol class="pasos" id="pasos">
+        <li><button type="button" data-ir="1"><b>1</b>Relleno</button></li>
+        <li><button type="button" data-ir="2"><b>2</b>Diseño</button></li>
+        <li><button type="button" data-ir="3"><b>3</b>Detalles</button></li>
+      </ol>
+      <p class="referencia" id="cajaReferencia" hidden><span>Parecido a: <b id="referencia"></b></span><button type="button" id="quitarReferencia">Quitar</button></p>
+
+      <div class="paso" data-paso="1">
+        <h2 tabindex="-1">Elige tu relleno</h2>
+        <p class="intro">Toca el que más se te antoje para continuar.</p>
+        <div class="lista" id="lista"></div>
+      </div>
+
       <form id="formaPastel" novalidate>
-        <div class="todo"><fieldset><legend>¿Cómo quieres tu pastel?</legend><div class="opciones">
-          <label><input type="radio" name="tipo" value="Personalizado" checked><span><b>Personalizado</b>Con diseño, tema o figuras</span></label>
-          <label><input type="radio" name="tipo" value="Sencillo"><span><b>Sencillo</b>Sin diseño especial</span></label>
-        </div></fieldset></div>
-        <div class="todo solo"><fieldset id="tipoDiseno"><legend>Tipo de diseño</legend><div class="fichas" id="disenos"></div></fieldset></div>
-        <div class="todo" id="cajaReferencia" hidden><p class="referencia"><span>Parecido a: <b id="referencia"></b></span><button type="button" id="quitarReferencia">Quitar</button></p></div>
-        <div class="todo solo"><label for="diseno">Describe el diseño</label><textarea id="diseno" placeholder="Tema, colores, figuras, número de pisos…"></textarea>
-          <label class="casilla"><input type="checkbox" id="foto"> Mandaré una foto de referencia por WhatsApp</label></div>
-        <div class="todo"><label for="texto">Nombre o texto en el pastel (opcional)</label><input id="texto" placeholder="Ejemplo: Feliz cumpleaños, Ana"></div>
-        <div class="todo"><label for="relleno">Sabor de relleno</label><select id="relleno"><option value="">Elige un relleno</option></select></div>
-        <div class="todo" id="cajaMezcla" hidden><label for="mezcla">¿Qué rellenos quieres combinar?</label><input id="mezcla" placeholder="Ejemplo: Oreo y chocolate"></div>
-        <div class="todo"><label for="personas">¿Para cuántas personas?</label>
-          <div class="personas"><button type="button" data-paso="-5" aria-label="Quitar 5 personas">−</button><input id="personas" type="number" inputmode="numeric" value="10"><button type="button" data-paso="5" aria-label="Agregar 5 personas">+</button></div>
-          <small class="solo" id="notaPersonas"></small></div>
-        <div class="todo"><button class="boton" id="guardarPastel">Agregar al carrito</button><button type="button" class="texto" id="cancelarEdicion" hidden>Cancelar cambios</button></div>
+        <div class="elegido" id="elegido"><div id="elegidoDibujo"></div><span>Relleno<b id="elegidoNombre"></b></span><button type="button" class="texto" data-ir="1">Cambiar</button></div>
+
+        <section class="paso" data-paso="2">
+          <h2 class="todo" tabindex="-1">¿Cómo lo quieres?</h2>
+          <div class="todo" id="cajaMezcla" hidden><fieldset id="mezcla"><legend>Elige los rellenos que quieres combinar</legend><div class="fichas" id="mezclas"></div></fieldset></div>
+          <div class="todo"><fieldset><legend>Tipo de pastel</legend><div class="opciones">
+            <label><input type="radio" name="tipo" value="Personalizado" checked><span><b>Personalizado</b>Con diseño, tema o figuras</span></label>
+            <label><input type="radio" name="tipo" value="Sencillo"><span><b>Sencillo</b>Sin diseño especial</span></label>
+          </div></fieldset></div>
+          <div class="todo solo"><fieldset id="tipoDiseno"><legend>Tipo de diseño</legend><div class="fichas" id="disenos"></div></fieldset></div>
+          <div class="todo solo"><label for="diseno">Describe el diseño</label><textarea id="diseno" placeholder="Tema, colores, figuras, número de pisos…"></textarea>
+            <label class="casilla"><input type="checkbox" id="foto"> Mandaré una foto de referencia por WhatsApp</label></div>
+          <div class="todo botones"><button type="button" class="texto" data-ir="1">Atrás</button><button class="boton">Continuar</button></div>
+        </section>
+
+        <section class="paso" data-paso="3">
+          <h2 class="todo" tabindex="-1">Últimos detalles</h2>
+          <div class="todo"><label for="personas">¿Para cuántas personas?</label>
+            <div class="personas"><button type="button" data-suma="-5" aria-label="Quitar 5 personas">−</button><input id="personas" type="number" inputmode="numeric" value="10"><button type="button" data-suma="5" aria-label="Agregar 5 personas">+</button></div>
+            <small class="solo" id="notaPersonas"></small></div>
+          <div class="todo"><label for="texto">Nombre o texto en el pastel (opcional)</label><input id="texto" placeholder="Ejemplo: Feliz cumpleaños, Ana"></div>
+          <div class="todo resumen"><h3>Así va tu pastel</h3><dl id="resumenPastel"></dl><small>El precio te lo confirmamos por WhatsApp.</small></div>
+          <div class="todo botones"><button type="button" class="texto" data-ir="2">Atrás</button><button class="boton" id="guardarPastel">Agregar al carrito</button></div>
+        </section>
       </form>
-      <aside class="vista"><h3>Tu pastel</h3><div id="vistaDibujo"></div><dl id="vistaDatos"></dl><p>El precio te lo confirmamos por WhatsApp.</p></aside>
+
+      <div class="paso listo" data-paso="4">
+        <div id="listoDibujo"></div>
+        <h2 tabindex="-1">¡Tu pastel está en el carrito!</h2>
+        <p class="intro">Puedes enviar tu pedido o agregar algo más.</p>
+        <div class="botones"><button type="button" class="boton" data-abrir-carrito>Ver mi pedido</button><button type="button" class="texto" data-armar>Armar otro pastel</button><a class="enlace" href="#postres">Agregar postres</a></div>
+      </div>
+
+      <button type="button" class="texto" id="cancelarPastel">Cancelar</button>
     </div>
   </div>
 </section>
@@ -126,7 +155,7 @@
 
 <dialog id="carrito" aria-labelledby="carritoTitulo">
   <div class="barra"><h2 id="carritoTitulo">Tu pedido</h2><button type="button" class="redondo" id="cerrarCarrito" aria-label="Cerrar carrito"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <div id="vacio"><p>Tu carrito está vacío. Arma un pastel o elige un postre.</p><div class="atajos"><a class="boton" href="#rellenos">Arma tu pastel</a><a class="enlace" href="#postres">Ver postres</a></div></div>
+  <div id="vacio"><p>Tu carrito está vacío. Arma un pastel o elige un postre.</p><div class="atajos"><a class="boton" href="#pastel" data-armar>Arma tu pastel</a><a class="enlace" href="#postres">Ver postres</a></div></div>
   <div id="lleno">
     <ul id="productos"></ul>
     <div class="suma" aria-live="polite"><strong id="total"></strong><small id="notaTotal"></small></div>

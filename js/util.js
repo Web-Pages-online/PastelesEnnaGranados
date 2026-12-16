@@ -22,7 +22,7 @@ const horaLarga = (v) => {
 // Muestra (o quita, si no hay texto) un error debajo de un campo
 const marcar = (id, texto) => {
   const el = $(id);
-  const caja = el.closest('form > div') || el;
+  const caja = el.closest('form > div, .paso > div') || el;
   caja.querySelector('.error')?.remove();
   el.removeAttribute('aria-invalid');
   el.removeAttribute('aria-describedby');
