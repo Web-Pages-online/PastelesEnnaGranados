@@ -14,10 +14,16 @@
 </head>
 <body>
 
+<nav class="menu" aria-label="Secciones"><div>
+  <a href="#realizados">Fotos</a><a href="#pastel">Pasteles</a><a href="#postres">Postres</a><a href="#reglas">Reglas</a>
+  <button type="button" class="abrir" aria-label="Abrir carrito" aria-describedby="cuenta" data-abrir-carrito><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 12h11l2-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span>Carrito</span><b id="cuenta">0</b></button>
+</div></nav>
+
 <header class="portada">
-  <svg class="chorreado" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-    <path fill="#3d1d12" d="M0 0H1200V42C1180 42 1178 78 1158 78S1138 46 1116 46 1096 98 1072 98 1050 44 1026 44 1004 66 984 66 964 40 940 40 920 108 894 108 872 46 850 46 830 72 808 72 790 42 766 42 746 92 722 92 702 44 678 44 660 64 640 64 620 40 598 40 578 100 552 100 532 46 508 46 490 74 468 74 448 42 424 42 404 88 380 88 360 44 336 44 318 62 298 62 278 40 254 40 234 106 208 106 188 46 164 46 146 70 124 70 104 42 80 42 62 90 40 90 22 44 0 44Z"/>
-    <path fill="none" stroke="#8a5237" stroke-width="5" stroke-linecap="round" d="M1064 62v18M886 64v26M544 60v22M372 56v16M200 62v26M714 58v18"/>
+  <svg class="chorreado" viewBox="0 0 1200 120" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+    <g id="gotas"><path fill="#3d1d12" d="M0 0H1200V44C1180 44 1178 78 1158 78S1138 46 1116 46 1096 98 1072 98 1050 44 1026 44 1004 66 984 66 964 40 940 40 920 108 894 108 872 46 850 46 830 72 808 72 790 42 766 42 746 92 722 92 702 44 678 44 660 64 640 64 620 40 598 40 578 100 552 100 532 46 508 46 490 74 468 74 448 42 424 42 404 88 380 88 360 44 336 44 318 62 298 62 278 40 254 40 234 106 208 106 188 46 164 46 146 70 124 70 104 42 80 42 62 90 40 90 22 44 0 44Z"/>
+    <path fill="none" stroke="#8a5237" stroke-width="5" stroke-linecap="round" d="M1064 62v18M886 64v26M544 60v22M372 56v16M200 62v26M714 58v18"/></g>
+    <use href="#gotas" x="-1199.5"/><use href="#gotas" x="1199.5"/>
   </svg>
   <div class="ancho">
     <div>
@@ -28,11 +34,6 @@
     <img src="img/logo.webp" width="760" height="731" alt="Logo de Pasteles Enna Granados: Enna con gorro de chef, un pastel con fresas y una manga pastelera">
   </div>
 </header>
-
-<nav class="menu" aria-label="Secciones"><div>
-  <a href="#realizados">Fotos</a><a href="#pastel">Pasteles</a><a href="#postres">Postres</a><a href="#reglas">Reglas</a>
-  <button type="button" class="abrir" aria-label="Abrir carrito" aria-describedby="cuenta" data-abrir-carrito><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 3h3l3 12h11l2-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg><span>Carrito</span><b id="cuenta">0</b></button>
-</div></nav>
 
 <main>
 <section class="banda realizados" id="realizados">

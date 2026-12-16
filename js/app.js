@@ -267,7 +267,7 @@
           <output>1</output>
           <button type="button" data-suma="1" aria-label="Agregar uno">+</button>
         </div>
-        <button type="button" class="boton" data-agregar aria-label="Agregar ${esc(p.nombre)} al carrito">Agregar</button>
+        <button type="button" class="boton" data-agregar aria-label="Agregar ${esc(p.nombre)} al carrito">${p.sabores ? 'Agregar al carrito' : 'Agregar'}</button>
       </div>
     </article>`,
   ).join('');

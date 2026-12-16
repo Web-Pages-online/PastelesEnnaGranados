@@ -103,14 +103,18 @@ a {
 /* Portada */
 .portada {
   position: relative;
+  overflow-x: clip;
   background: linear-gradient(#f3c687, #fbe3b9);
   padding: 0 max(5vw, 18px) 56px;
 }
 .chorreado {
   position: absolute;
-  inset: 0 0 auto;
-  width: 100%;
+  top: -20px;
+  left: 50%;
+  width: max(100%, 760px);
   height: clamp(76px, 10vw, 120px);
+  transform: translateX(-50%);
+  overflow: visible; /* en pantallas anchas el dibujo se repite a los lados */
 }
 .portada .ancho {
   position: relative;
@@ -118,7 +122,7 @@ a {
   grid-template-columns: 1.05fr 1fr;
   gap: clamp(24px, 5vw, 72px);
   align-items: center;
-  padding-top: clamp(96px, 11vw, 136px);
+  padding-top: clamp(76px, 9vw, 116px);
 }
 .portada img {
   width: 100%;
@@ -555,9 +559,20 @@ legend {
 .postre.ancha {
   grid-column: 1/-1;
   display: grid;
-  grid-template-columns: 220px 1fr;
-  gap: 6px 22px;
-  grid-template-rows: auto 1fr;
+  grid-template-columns: clamp(180px, 26vw, 260px) 1fr;
+  grid-template-rows: auto auto auto 1fr;
+  gap: 8px clamp(20px, 3vw, 34px);
+  padding: clamp(18px, 3vw, 34px);
+  border-radius: 28px;
+}
+.ancha > * {
+  grid-column: 2;
+}
+.postres .ancha h3 {
+  font-size: clamp(30px, 3.6vw, 42px);
+}
+.ancha small {
+  font-size: 17px;
 }
 .postre img {
   width: 100%;
@@ -567,7 +582,8 @@ legend {
 }
 .ancha img,
 .ancha svg {
-  grid-row: span 2;
+  grid-column: 1;
+  grid-row: 1 / span 4;
   align-self: center;
 }
 .ancha fieldset {
@@ -813,7 +829,6 @@ form fieldset {
   margin-top: auto;
 }
 .postre .referencia {
-  grid-column: 1/-1;
   width: 100%;
   margin-bottom: 8px;
   background: #f8cdd0;
@@ -821,9 +836,20 @@ form fieldset {
 .postre {
   scroll-margin-top: 16px;
 }
+/* Cantidad y botón juntos, como en el pastel de galleta */
 .ancha .agregar {
-  grid-column: 1/-1;
-  align-self: end;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 24px;
+  margin-top: 8px;
+}
+.ancha .agregar .boton {
+  width: auto;
+  min-height: 54px;
+  margin: 0;
+  padding: 12px 26px;
+  font-size: 18px;
 }
 .postre:not(.ancha) .agregar {
   grid-template-columns: 1fr;
@@ -848,17 +874,14 @@ form fieldset {
 }
 .muestra {
   display: grid;
-  grid-template-columns: 1fr 1.5fr 1fr;
+  grid-template-columns: 1fr 1.4fr 1fr;
   align-items: end;
+  gap: clamp(12px, 2vw, 24px);
 }
 .muestra svg {
-  width: 112%;
+  display: block;
+  width: 100%;
   overflow: visible;
-}
-.muestra svg:nth-child(2) {
-  position: relative;
-  z-index: 1;
-  margin: 0 0 -14px -6%;
 }
 .armador {
   max-width: 1120px;
@@ -1251,7 +1274,7 @@ footer nav a {
     grid-template-columns: 1fr;
     gap: 20px;
     text-align: center;
-    padding-top: 84px;
+    padding-top: 64px;
   }
   .portada img {
     order: -1;
@@ -1305,14 +1328,6 @@ footer nav a {
   }
   .postre {
     padding: 16px 14px;
-  }
-  .postre.ancha {
-    grid-template-columns: 1fr;
-    grid-template-rows: none;
-  }
-  .ancha img,
-  .ancha svg {
-    grid-row: auto;
   }
   .menu div {
     gap: 15px;
@@ -1433,8 +1448,20 @@ footer nav a {
     max-width: 120px;
   }
   .postre.ancha {
-    grid-template-columns: 84px 1fr;
+    grid-template-columns: 96px 1fr;
+    grid-template-rows: none;
     gap: 4px 14px;
+  }
+  .ancha img,
+  .ancha svg {
+    grid-row: 1;
+  }
+  .ancha .agregar,
+  .ancha .referencia {
+    grid-column: 1/-1;
+  }
+  .ancha .agregar .boton {
+    width: 100%;
   }
   .ancha > div:not(.agregar) {
     align-self: center;
