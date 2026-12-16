@@ -45,6 +45,17 @@ const REALIZADOS = [
   {foto:'minions.jpg',     nombre:'Minions',                   detalle:'Pastel amarillo con chorreado de chocolate, Minions y plátanos', enfoque:'50%'}
 ];
 
+// Fotos de cupcakes: se guardan en la carpeta "cups" y funcionan igual que la lista de arriba
+// Las líneas que empiezan con // no se muestran; para mostrarlas, borra esas dos diagonales y sube la foto.
+const CUPCAKES = [
+  // {foto:'mariposas.jpg',     nombre:'Mariposas',       detalle:'Cupcakes con crema lila, mariposas rosas y perlas', enfoque:'90%'},
+  // {foto:'plim-plim.jpg',     nombre:'Plim Plim',       detalle:'Cupcakes rojos, azules y amarillos con Plim Plim y chispas de colores', enfoque:'75%'},
+  {foto:'remolinos.jpg',     nombre:'Rosa y menta',    detalle:'Cupcakes con remolinos de crema rosa y verde menta', enfoque:'50%'},
+  // {foto:'bluey.jpg',         nombre:'Bluey',           detalle:'Cupcakes con crema azul, chispas y personajes de Bluey, acomodados en forma de número', enfoque:'85%'},
+  {foto:'cazamisterios.jpg', nombre:'Cazamisterios',   detalle:'Cupcakes morados y azules con figuras de Cazamisterios', enfoque:'50%'},
+  // {foto:'rauw.jpg',          nombre:'Rauw Alejandro',  detalle:'Cupcakes con crema azul, perlas plateadas y figuras de Rauw Alejandro', enfoque:'50%'}
+];
+
 // Mojaditos: precio base y costo extra de cada topping
 const MOJADITOS = {
   precio: 40,
@@ -52,9 +63,10 @@ const MOJADITOS = {
 };
 
 // Otros postres. Para poner precio por pieza, agrega solo el número, por ejemplo  precio:25
+// Para usar una foto en lugar del dibujo, agrega por ejemplo  foto:'cups/remolinos.jpg'
 // Con variosSabores:true el cliente puede marcar más de un sabor.
 const POSTRES = [
-  {nombre:'Cupcakes',           dibujo:'cupcake', variosSabores:true, sabores:['Oreo','Coco','Chocolate','Nutella','Queso de bola','Mazapán','Cajeta','Dulce de leche']},
+  {nombre:'Cupcakes',           dibujo:'cupcake', foto:'cups/remolinos.jpg', variosSabores:true, sabores:['Oreo','Coco','Chocolate','Nutella','Queso de bola','Mazapán','Cajeta','Dulce de leche']},
   {nombre:'Pastel de galleta',  dibujo:'galleta', sabores:['3 leches','Chocolate','Helado de chocolate']},
   {nombre:'Napolitano',         dibujo:'napolitano'},
   {nombre:'Pay de queso',       dibujo:'pay'},

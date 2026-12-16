@@ -257,9 +257,10 @@
 
   $('otros').innerHTML = POSTRES.map(
     (p, i) => `<article class="postre${p.sabores ? ' ancha' : ''}" data-i="${i}">
-      ${DIBUJOS[p.dibujo] || ''}
+      ${p.foto ? `<img src="${esc(p.foto)}" alt="" loading="lazy">` : DIBUJOS[p.dibujo] || ''}
       <div><h3>${esc(p.nombre)}</h3><small>${p.precio ? `$${p.precio} c/u` : 'Precio por confirmar'}</small></div>
       ${sabores(p, i)}
+      <p class="referencia" hidden><span>Parecidos a: <b></b></span><button type="button" data-sin-referencia>Quitar</button></p>
       <div class="agregar">
         <div class="cantidad" role="group" aria-label="Cantidad de ${esc(p.nombre)}">
           <button type="button" data-suma="-1" aria-label="Quitar uno">−</button>
@@ -277,7 +278,14 @@
   const precioMoja = () => MOJADITOS.precio + tops().reduce((s, t) => s + t[1], 0);
   const pintarMoja = () =>
     ($('mojaTotal').textContent = 'Total: $' + precioMoja() * Number($('mojaCantidad').value));
+  // Diseño de la galería que se quiere copiar en un postre
+  const referir = (tarjeta, nombre) => {
+    tarjeta.dataset.referencia = nombre;
+    tarjeta.querySelector('.referencia').hidden = !nombre;
+    tarjeta.querySelector('.referencia b').textContent = nombre;
+  };
   const reiniciar = (caja) => {
+    if (caja.matches('article')) referir(caja, '');
     apagar(caja);
     caja.querySelector('output').value = 1;
   };
@@ -293,6 +301,7 @@
       b.setAttribute('aria-pressed', activa);
       if (p) marcar('sabores' + tarjeta.dataset.i, '');
     }
+    if ('sinReferencia' in b.dataset) referir(tarjeta, '');
     if (b.dataset.suma) {
       const o = b.parentElement.querySelector('output');
       o.value = Math.min(99, Math.max(1, Number(o.value) + Number(b.dataset.suma)));
@@ -316,7 +325,10 @@
       CARRITO.agregar({
         nombre: p.nombre,
         cantidad: Number(tarjeta.querySelector('output').value),
-        detalles: s.length ? [`${s.length > 1 ? 'Sabores' : 'Sabor'}: ${s.join(', ')}`] : [],
+        detalles: [
+          s.length && `${s.length > 1 ? 'Sabores' : 'Sabor'}: ${s.join(', ')}`,
+          tarjeta.dataset.referencia && `Parecidos a: ${tarjeta.dataset.referencia} (galería)`,
+        ].filter(Boolean),
         precio: p.precio ?? null,
       });
       reiniciar(tarjeta);
@@ -326,18 +338,39 @@
   pintarMoja();
 
   /* ---------- Galería ---------- */
-  $('galeria').innerHTML = REALIZADOS.map(
-    (p, i) =>
-      `<button type="button" data-i="${i}"><img src="realizados/${p.foto}" alt="${p.detalle}" loading="lazy" decoding="async" style="object-position:50% ${p.enfoque}"><span>${p.nombre}</span></button>`,
-  ).join('');
+  const ALBUMES = [
+    { nombre: 'Pasteles', carpeta: 'realizados', fotos: REALIZADOS },
+    { nombre: 'Cupcakes', carpeta: 'cups', fotos: CUPCAKES },
+  ];
+  let album = ALBUMES[0];
   let actual = 0;
+  const mostrarAlbum = (i) => {
+    album = ALBUMES[i];
+    $('albumes')
+      .querySelectorAll('button')
+      .forEach((b, j) => b.setAttribute('aria-pressed', i === j));
+    $('galeria').classList.toggle('pareja', i > 0);
+    $('galeria').innerHTML = album.fotos
+      .map(
+        (p, j) =>
+          `<button type="button" data-i="${j}"><img src="${album.carpeta}/${p.foto}" alt="${esc(p.detalle)}" loading="lazy" decoding="async" style="object-position:50% ${p.enfoque}"><span>${esc(p.nombre)}</span></button>`,
+      )
+      .join('');
+  };
   const ver = (i) => {
-    actual = (i + REALIZADOS.length) % REALIZADOS.length;
-    const p = REALIZADOS[actual];
-    $('visorFoto').src = 'realizados/' + p.foto;
+    actual = (i + album.fotos.length) % album.fotos.length;
+    const p = album.fotos[actual];
+    $('visorFoto').src = `${album.carpeta}/${p.foto}`;
     $('visorFoto').alt = p.detalle;
     $('visorNombre').textContent = p.nombre;
+    $('parecido').textContent = album === ALBUMES[0] ? 'Quiero uno parecido' : 'Quiero unos parecidos';
   };
+  $('albumes').innerHTML = ALBUMES.map((x, i) => ficha(x.nombre, i)).join('');
+  $('albumes').addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (b) mostrarAlbum(Number(b.dataset.v));
+  });
+  mostrarAlbum(0);
   $('galeria').addEventListener('click', (e) => {
     const b = e.target.closest('button');
     if (b) {
@@ -356,11 +389,20 @@
     if (e.key === 'ArrowRight') ver(actual + 1);
   });
   $('parecido').onclick = () => {
+    const nombre = album.fotos[actual].nombre;
+    $('visor').close();
+    if (album !== ALBUMES[0]) {
+      const tarjeta = document.querySelector(
+        `#otros article[data-i="${POSTRES.findIndex((p) => p.nombre === album.nombre)}"]`,
+      );
+      referir(tarjeta, nombre);
+      tarjeta.scrollIntoView();
+      return;
+    }
     if (paso === 0 || paso === 4) empezar();
-    referencia = REALIZADOS[actual].nombre;
+    referencia = nombre;
     marcarOpciones('tipo', ['Personalizado']);
     marcar('diseno', '');
-    $('visor').close();
     irA(relleno ? 2 : 1);
   };
 }

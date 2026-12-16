@@ -152,10 +152,23 @@ a {
   background: var(--caramelo);
   cursor: pointer;
 }
-.galeria button:first-child {
+.galeria:not(.pareja) button:first-child {
   grid-column: span 2;
   grid-row: span 2;
   aspect-ratio: auto;
+}
+.galeria.pareja {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.galeria.pareja button {
+  aspect-ratio: 1;
+}
+#albumes {
+  margin-top: 20px;
+}
+#albumes .ficha {
+  padding-inline: 22px;
+  border-color: var(--choco);
 }
 .galeria img {
   position: absolute;
@@ -180,7 +193,7 @@ a {
     sans-serif;
   text-align: left;
 }
-.galeria button:first-child span {
+.galeria:not(.pareja) button:first-child span {
   font-size: clamp(18px, 2vw, 23px);
   padding: 60px 20px 18px;
 }
@@ -468,8 +481,15 @@ legend {
   display: grid;
   grid-template-columns: 150px 1fr;
   gap: 6px 22px;
-  grid-template-rows: auto 1fr auto;
+  grid-template-rows: auto 1fr;
 }
+.postre img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 18px;
+}
+.ancha img,
 .ancha svg {
   grid-row: span 2;
   align-self: center;
@@ -715,6 +735,15 @@ form fieldset {
   gap: 12px;
   width: 100%;
   margin-top: auto;
+}
+.postre .referencia {
+  grid-column: 1/-1;
+  width: 100%;
+  margin-bottom: 8px;
+  background: #f8cdd0;
+}
+.postre {
+  scroll-margin-top: 16px;
 }
 .ancha .agregar {
   grid-column: 1/-1;
@@ -1155,11 +1184,12 @@ footer nav a {
   .portada p {
     margin-inline: auto;
   }
-  .galeria {
+  .galeria,
+  .galeria.pareja {
     grid-template-columns: 1fr 1fr;
     gap: 10px;
   }
-  .galeria button:first-child {
+  .galeria:not(.pareja) button:first-child {
     grid-row: auto;
     aspect-ratio: 4/5;
   }
@@ -1200,6 +1230,7 @@ footer nav a {
     grid-template-columns: 1fr;
     grid-template-rows: none;
   }
+  .ancha img,
   .ancha svg {
     grid-row: auto;
   }
