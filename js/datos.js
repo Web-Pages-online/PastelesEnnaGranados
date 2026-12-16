@@ -1,0 +1,59 @@
+/*
+  DATOS EDITABLES DEL MENÚ
+  Aquí se cambian el teléfono, las redes, los rellenos, las fotos, los postres y los precios.
+  Cuida no borrar comillas, comas ni llaves.
+*/
+
+// Contacto y condiciones de los encargos
+const NEGOCIO = {
+  whatsapp: '529991739703',          // 52 (México) + número a 10 dígitos
+  telefono: '999 173 9703',
+  facebook: 'https://www.facebook.com/pastelesennagranados',
+  instagram: 'https://www.instagram.com/pastelesennagranados',
+  diasAnticipacion: 5,
+  minimoPersonas: 10
+};
+
+// Rellenos: pan, relleno y cubierta son los colores del dibujo; adorno es la figura de arriba
+const RELLENOS = [
+  {nombre:'3 leches',            pan:'#f7dc9c', relleno:'#fffaf0', cubierta:'#fffaf0', adorno:'crema'},
+  {nombre:'Chocolate',           pan:'#8a4b2c', relleno:'#4a2013', cubierta:'#6b3420', adorno:'barra'},
+  {nombre:'Oreo',                pan:'#5a4038', relleno:'#f5f1ec', cubierta:'#f5f1ec', adorno:'galleta', puntos:'#2b2220'},
+  {nombre:'Coco',                pan:'#f9e6b8', relleno:'#ffffff', cubierta:'#ffffff', adorno:'coco',    puntos:'#e3d3b4'},
+  {nombre:'Choconuez',           pan:'#9a5a35', relleno:'#5b2b1a', cubierta:'#c98a52', adorno:'nuez',    puntos:'#e8b877'},
+  {nombre:'Helado de chocolate', pan:'#7a4028', relleno:'#b98162', cubierta:'#fbeed8', adorno:'helado'},
+  {nombre:'Mazapán',             pan:'#f3cf8a', relleno:'#d9a45c', cubierta:'#ecc88d', adorno:'mazapan', puntos:'#a8713a'},
+  {nombre:'Frutas',              pan:'#f8dc98', relleno:'#fff6e6', cubierta:'#fff6e6', adorno:'frutas',  puntos:'#d8283a'},
+  {nombre:'Queso de bola',       pan:'#f6d58c', relleno:'#f7b23b', cubierta:'#fde9bd', adorno:'queso'},
+  {nombre:'Combinado',           pan:'#f6d58c', relleno:'#f08a94', cubierta:'#6b3420', adorno:'corazon', relleno2:'#fff3dc'}
+];
+
+// Para agregar un pastel: guarda la foto en la carpeta "realizados" y copia una línea.
+// La primera foto sale grande. "enfoque" es la parte que se ve en la miniatura (0% arriba, 100% abajo).
+const REALIZADOS = [
+  {foto:'xv-charro.jpg',   nombre:'XV años charro',            detalle:'Pastel de tres pisos rojo y blanco con rosas, sombrero charro, caballo y herradura dorados', enfoque:'40%'},
+  {foto:'boda-flores.jpg', nombre:'Boda con flores blancas',   detalle:'Pastel blanco de tres pisos con rosas blancas, follaje y figura de dos novias', enfoque:'12%'},
+  {foto:'sirena.jpg',      nombre:'Sirena',                    detalle:'Pastel rosa con colas de sirena, conchas, estrellas de mar y perlas', enfoque:'60%'},
+  {foto:'futbol.jpg',      nombre:'Futbol',                    detalle:'Pastel de dos pisos blanco, verde y rojo con balones, copa dorada y futbolista', enfoque:'50%'},
+  {foto:'hello-kitty.jpg', nombre:'Hello Kitty',               detalle:'Pastel rosa con Hello Kitty, arcos, estrellas y esferas', enfoque:'60%'},
+  {foto:'xv-rosa.jpg',     nombre:'XV años La Bella y la Bestia', detalle:'Pastel blanco con una rosa roja, siluetas doradas y perlas', enfoque:'50%'},
+  {foto:'disco.jpg',       nombre:'Fiesta disco',              detalle:'Pastel de dos pisos blanco y rosa con bola disco, grabadora y estrellas', enfoque:'45%'},
+  {foto:'circo.jpg',       nombre:'Circo de Plim Plim',        detalle:'Pastel amarillo y azul con carpa de circo, globos y personajes', enfoque:'50%'},
+  {foto:'minions.jpg',     nombre:'Minions',                   detalle:'Pastel amarillo con chorreado de chocolate, Minions y plátanos', enfoque:'50%'}
+];
+
+// Mojaditos: precio base y costo extra de cada topping
+const MOJADITOS = {
+  precio: 40,
+  toppings: [['Oreo',5],["M&M's",5],['Coco',5],['Mazapán',5],['Mamut',5],['Nutella',10],['Dulce de leche',10],['Cajeta',10]]
+};
+
+// Otros postres. Para mostrar un precio, agrega por ejemplo  precio:'$25 c/u'
+const POSTRES = [
+  {nombre:'Cupcakes',           dibujo:'cupcake', sabores:['Oreo','Coco','Chocolate','Nutella','Queso de bola','Mazapán','Cajeta','Dulce de leche']},
+  {nombre:'Pastel de galleta',  dibujo:'galleta', sabores:['3 leches','Chocolate','Helado de chocolate']},
+  {nombre:'Napolitano',         dibujo:'napolitano'},
+  {nombre:'Pay de queso',       dibujo:'pay'},
+  {nombre:'Pastel red velvet',  dibujo:'redvelvet'},
+  {nombre:'Mostachón',          dibujo:'mostachon'}
+];
