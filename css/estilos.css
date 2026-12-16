@@ -1256,31 +1256,32 @@ html:has(dialog[open]) {
 footer {
   background: var(--choco);
   color: var(--crema);
-  padding: 44px max(5vw, 18px) 88px; /* espacio abajo para el botón de WhatsApp */
+  padding: 14px max(5vw, 92px) 14px max(5vw, 18px); /* a la derecha queda libre el botón de WhatsApp */
 }
 footer .ancho {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 20px 40px;
+  gap: 4px 40px;
 }
 footer strong {
   font:
-    700 30px/1.1 'Oleo Script',
+    700 24px/1.1 'Oleo Script',
     Georgia,
     serif;
 }
 footer nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 26px;
+  gap: 0 24px;
 }
 footer nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   font-weight: 800;
+  font-size: 16px;
   text-underline-offset: 4px;
 }
 
@@ -1522,10 +1523,6 @@ footer nav a {
   }
   input::-webkit-date-and-time-value {
     text-align: left;
-  }
-  footer nav {
-    flex-direction: column;
-    gap: 0;
   }
 }
 @media (max-width: 380px) {
