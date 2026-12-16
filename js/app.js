@@ -3,6 +3,7 @@
 {
   $('tel').textContent = 'WhatsApp ' + NEGOCIO.telefono;
   $('tel').href = 'https://wa.me/' + NEGOCIO.whatsapp;
+  $('whats').href = `https://wa.me/${NEGOCIO.whatsapp}?text=${encodeURIComponent(NEGOCIO.mensajeInfo)}`;
   $('fb').href = NEGOCIO.facebook;
   $('ig').href = NEGOCIO.instagram;
 

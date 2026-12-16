@@ -8,6 +8,7 @@
 const NEGOCIO = {
   whatsapp: '529991739703',          // 52 (México) + número a 10 dígitos
   telefono: '999 173 9703',
+  mensajeInfo: 'Hola, quiero información sobre sus pasteles y postres.',  // texto del botón verde de WhatsApp
   facebook: 'https://www.facebook.com/pastelesennagranados',
   instagram: 'https://www.instagram.com/pastelesennagranados',
   diasAnticipacion: 5,               // días mínimos para cualquier pedido

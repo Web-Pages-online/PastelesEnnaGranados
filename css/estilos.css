@@ -1227,10 +1227,36 @@ html:has(dialog[open]) {
   cursor: pointer;
 }
 
+/* Botón flotante de WhatsApp para pedir información */
+.whats {
+  position: fixed;
+  z-index: 4;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 4px 16px #2a120959;
+  transition: 0.2s;
+}
+.whats:hover {
+  background: #1ebe5a;
+  transform: scale(1.06);
+}
+.whats svg {
+  width: 32px;
+  height: 32px;
+  fill: currentColor;
+}
+
 footer {
   background: var(--choco);
   color: var(--crema);
-  padding: 44px max(5vw, 18px) 48px;
+  padding: 44px max(5vw, 18px) 88px; /* espacio abajo para el botón de WhatsApp */
 }
 footer .ancho {
   display: flex;
@@ -1352,6 +1378,13 @@ footer nav a {
 }
 
 /* Celulares */
+@media (max-width: 760px) {
+  /* El aviso de "agregado" ocupa ese lugar unos segundos */
+  .mensajito.visible ~ .whats {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
 @media (max-width: 560px) {
   .pasos {
     gap: 6px;
